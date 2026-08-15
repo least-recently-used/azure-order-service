@@ -3,18 +3,18 @@ spring:
     name: azure-order-service
 
   # --- Phase 1: local H2 file DB, zero external setup ---
-  datasource:
-    url: jdbc:h2:file:./data/orders;DB_CLOSE_ON_EXIT=FALSE
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
+  # datasource:
+  #   url: jdbc:h2:file:./data/orders;DB_CLOSE_ON_EXIT=FALSE
+  #   driver-class-name: org.h2.Driver
+  #   username: sa
+  #   password:
 
   # --- Phase 2 preview: swap to Azure SQL, no other code changes needed ---
-  # datasource:
-  #   url: jdbc:sqlserver://<server>.database.windows.net:1433;database=<db>;encrypt=true
-  #   username: ${AZURE_SQL_USERNAME}
-  #   password: ${AZURE_SQL_PASSWORD}
-  #   driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  datasource:
+    url: jdbc:sqlserver://azure-order-svc-sql.database.windows.net:1433;database=orders;encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30
+    username: ${AZURE_SQL_USERNAME}
+    password: ${AZURE_SQL_PASSWORD}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
 
   jpa:
     hibernate:
@@ -31,10 +31,10 @@ spring:
     locations: classpath:db/migration
 
   # H2 console at /h2-console while learning -- disable before Phase 2
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
+  # h2:
+  #   console:
+  #     enabled: true
+  #     path: /h2-console
 
 management:
   endpoints:
